@@ -84,6 +84,14 @@
   .deal { background: var(--ink); color: #fff; border-radius: 14px; padding: 22px; text-align: center; font-size: 18px; }
   .deal strong { color: var(--orange); }
 
+  .faq { display: grid; gap: 10px; max-width: 720px; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; }
+  .faq summary { cursor: pointer; font-weight: 700; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--orange); font-size: 22px; line-height: 1; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { margin: 0 0 16px; color: var(--muted); }
+
   .visit { display: grid; gap: 16px; grid-template-columns: 1fr; }
   @media (min-width: 720px) { .visit { grid-template-columns: 1fr 1.4fr; } }
   .map { width: 100%; height: 280px; border: 0; border-radius: 14px; }
@@ -168,6 +176,38 @@
 <section>
   <div class="wrap">
     <div class="deal">Found us on Google? Mention it and get <strong>5% off</strong> your final bill.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Common questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Do I need an appointment?</summary>
+        <p>Calling ahead is best so we can plan your repair, but we'll always try to fit you in, even late in the day if a problem comes up.</p>
+      </details>
+      <details>
+        <summary>What kinds of cars do you work on?</summary>
+        <p>Most everyday makes and models, including Honda, Toyota and other popular brands. Not sure about yours? Give us a call.</p>
+      </details>
+      <details>
+        <summary>How long does a repair take?</summary>
+        <p>Many jobs, like oil changes, brakes and struts, are done the same day. For bigger repairs, we'll give you a time estimate before we start.</p>
+      </details>
+      <details>
+        <summary>Will you tell me the price before you start?</summary>
+        <p>Yes. We explain what's wrong in plain terms and give you an honest estimate first. No surprise charges.</p>
+      </details>
+      <details>
+        <summary>Are you open on weekends?</summary>
+        <p>We're open Saturday from 9:00 AM to 3:00 PM and closed on Sunday.</p>
+      </details>
+      <details>
+        <summary>Do you offer any discounts?</summary>
+        <p>Yes! Tell us you found us on Google and you'll get 5% off your final bill.</p>
+      </details>
+    </div>
   </div>
 </section>
 
