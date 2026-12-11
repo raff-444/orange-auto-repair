@@ -86,6 +86,33 @@
   .deal { background: var(--ink); color: #fff; border-radius: 14px; padding: 22px; text-align: center; font-size: 18px; }
   .deal strong { color: var(--orange); }
 
+  .about { display: grid; gap: 16px; }
+  @media (min-width: 720px) { .about { grid-template-columns: 1.3fr 1fr; align-items: start; } }
+  .about-text p { margin: 0 0 12px; font-size: 17px; }
+  .about-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; gap: 14px; }
+  .about-card p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+  .avatar { width: 52px; height: 52px; flex: none; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 800; font-size: 22px; display: grid; place-items: center; }
+
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (min-width: 720px) { .photos { grid-template-columns: repeat(4, 1fr); } }
+  .ph { margin: 0; aspect-ratio: 4 / 3; border-radius: 12px; display: flex; align-items: flex-end; padding: 10px; color: #fff; font-weight: 600; font-size: 14px; }
+  .ph span { background: rgba(28,25,23,.55); padding: 4px 8px; border-radius: 6px; }
+  .ph-1 { background: linear-gradient(135deg, #e8590c, #9a3412); }
+  .ph-2 { background: linear-gradient(135deg, #44403c, #1c1917); }
+  .ph-3 { background: linear-gradient(135deg, #78716c, #44403c); }
+  .ph-4 { background: linear-gradient(135deg, #c2410c, #1c1917); }
+  .ph-note { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+
+  .quote { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 14px; max-width: 640px; }
+  .quote .row { display: grid; gap: 14px; }
+  @media (min-width: 600px) { .quote .row { grid-template-columns: 1fr 1fr; } }
+  .quote label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+  .quote input, .quote textarea { font: inherit; font-weight: 400; padding: 12px; border: 1px solid #d6d3d1; border-radius: 10px; background: #fff; color: var(--ink); width: 100%; }
+  .quote input:focus, .quote textarea:focus { outline: 2px solid var(--orange); border-color: transparent; }
+  .quote button { font: inherit; font-weight: 700; font-size: 18px; background: var(--orange); color: #fff; border: 0; border-radius: 12px; padding: 14px; cursor: pointer; }
+  .quote button:hover { background: var(--orange-dark); }
+  .quote-note { margin: 0; color: var(--muted); font-size: 13px; }
+
   .faq { display: grid; gap: 10px; max-width: 720px; }
   .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; }
   .faq summary { cursor: pointer; font-weight: 700; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
@@ -177,6 +204,54 @@
 
 <section>
   <div class="wrap">
+    <h2>About us</h2>
+    <div class="about">
+      <div class="about-text">
+        <p>Orange Auto Repair is a small, independent shop on N Batavia St. Our crew treats each other like family, and we treat your car like it's ours.</p>
+        <p>We keep it simple: tell you what's actually wrong, give you a fair price, and get you back on the road fast. That's why so many customers say we've become their go-to shop.</p>
+      </div>
+      <div class="about-card">
+        <div class="avatar">R</div>
+        <div>
+          <strong>Meet Rene</strong>
+          <p>Our lead mechanic. Customers know him for clear explanations, honest estimates, and getting big jobs like timing belts and struts done in a single day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Inside the shop</h2>
+    <div class="photos">
+      <figure class="ph ph-1"><span>📷 Shop front</span></figure>
+      <figure class="ph ph-2"><span>📷 Service bays</span></figure>
+      <figure class="ph ph-3"><span>📷 Rene at work</span></figure>
+      <figure class="ph ph-4"><span>📷 Before &amp; after</span></figure>
+    </div>
+    <p class="ph-note">Placeholder spots. Real photos from the shop go here.</p>
+  </div>
+</section>
+
+<section id="quote">
+  <div class="wrap">
+    <h2>Request a quote</h2>
+    <form class="quote" id="quoteForm">
+      <div class="row">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+      </div>
+      <label>Year, make &amp; model<input name="car" placeholder="e.g. 2015 Honda Civic" required></label>
+      <label>What's going on?<textarea name="issue" rows="4" placeholder="Noises, warning lights, what service you need…" required></textarea></label>
+      <button type="submit">Send my request</button>
+      <p class="quote-note">This opens a text to the shop with your details filled in. Just hit send.</p>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <div class="deal">Found us on Google? Mention it and get <strong>5% off</strong> your final bill.</div>
   </div>
 </section>
@@ -252,6 +327,15 @@
       el.textContent = "Closed now"; el.className = "open-now closed";
     }
   })();
+
+  // Quote form: open a text message to the shop with the details filled in
+  document.getElementById("quoteForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var msg = "Quote request\nName: " + f.name.value + "\nPhone: " + f.phone.value +
+              "\nCar: " + f.car.value + "\nIssue: " + f.issue.value;
+    window.location.href = "sms:+16573919990?&body=" + encodeURIComponent(msg);
+  });
 </script>
 </body>
 </html>
