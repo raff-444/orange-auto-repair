@@ -10,130 +10,217 @@
     --orange: #e8590c;
     --orange-dark: #c2410c;
     --ink: #1c1917;
+    --ink-2: #292524;
     --muted: #57534e;
-    --bg: #fafaf9;
+    --bg: #faf7f4;
     --card: #ffffff;
     --line: #e7e5e4;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     color: var(--ink);
-    background: var(--bg);
     line-height: 1.5;
+    background-color: var(--bg);
+    /* subtle dot texture instead of flat white */
+    background-image: radial-gradient(rgba(232, 89, 12, 0.10) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
   a { color: inherit; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
 
-  .mockup-note {
-    background: #fef3c7; color: #78350f;
-    font-size: 13px; text-align: center; padding: 6px 16px;
-  }
+  .mockup-note { background: #fef3c7; color: #78350f; font-size: 13px; text-align: center; padding: 6px 16px; }
 
-  header {
-    background: var(--ink); color: #fff; padding: 14px 0;
-  }
+  /* ---------- Header ---------- */
+  header { background: var(--ink); color: #fff; padding: 14px 0; position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 0 rgba(255,255,255,.06); }
   header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+  .logo { display: flex; align-items: center; gap: 10px; }
   .logo .mark { width: 40px; height: 40px; flex: none; }
   .logo .wordmark { display: flex; flex-direction: column; line-height: 1; }
-  .logo .wordmark b { font-size: 22px; font-weight: 800; letter-spacing: 0; }
+  .logo .wordmark b { font-size: 22px; font-weight: 800; }
   .logo .wordmark small { font-size: 10px; font-weight: 600; letter-spacing: 0.24em; color: #d6d3d1; margin-top: 4px; }
   .header-call { text-decoration: none; font-weight: 600; white-space: nowrap; }
 
-  .hero { padding: 40px 0 32px; }
-  .hero h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
-  .hero p { color: var(--muted); font-size: 18px; margin: 0 0 24px; max-width: 560px; }
-
+  /* ---------- Hero (living banner) ---------- */
+  .hero { position: relative; overflow: hidden; color: #fff; padding: 52px 0 76px;
+    background: linear-gradient(100deg, rgba(28,25,23,.96) 30%, rgba(28,25,23,.72)), url("https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=1600&q=70") center / cover no-repeat, var(--ink); }
+  .hero::before {
+    content: ""; position: absolute; inset: -40%;
+    background:
+      radial-gradient(circle at 25% 30%, rgba(232,89,12,.50), transparent 42%),
+      radial-gradient(circle at 85% 75%, rgba(232,89,12,.28), transparent 40%);
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+  .hero::after {
+    /* faint grid for a "shop blueprint" texture */
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: linear-gradient(to bottom, #000 40%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  }
+  @keyframes drift { to { transform: translate(6%, -4%) rotate(8deg); } }
+  .hero .wrap { position: relative; z-index: 1; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; animation: pulse 1.8s infinite; }
+  .dot.closed { background: #ef4444; animation: none; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.7); } 70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+  .hero h1 { font-size: clamp(32px, 7vw, 56px); line-height: 1.05; margin: 16px 0 14px; letter-spacing: -0.03em; max-width: 640px; }
+  .hero h1 .word { display: inline-block; opacity: 0; transform: translateY(14px); animation: rise .6s ease forwards; }
+  .hero h1 .o { color: var(--orange); }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .hero p { color: #d6d3d1; font-size: 18px; margin: 0 0 26px; max-width: 520px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .call-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     background: var(--orange); color: #fff; text-decoration: none;
-    font-size: 20px; font-weight: 700;
-    padding: 16px 28px; border-radius: 12px;
-    width: 100%; max-width: 380px;
+    font-size: 20px; font-weight: 700; padding: 16px 28px; border-radius: 12px;
+    transition: transform .15s, box-shadow .15s, background .15s;
   }
-  .call-btn:hover { background: var(--orange-dark); }
-  .directions { display: inline-block; margin-top: 14px; font-weight: 600; color: var(--orange-dark); }
+  .call-btn:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(232,89,12,.4); }
+  .ghost-btn { display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 600; padding: 14px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,.25); transition: background .15s; }
+  .ghost-btn:hover { background: rgba(255,255,255,.08); }
+  .road { position: absolute; left: 0; right: 0; bottom: 22px; height: 4px; z-index: 1;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 28px, transparent 28px 56px);
+    animation: road 1.2s linear infinite; }
+  @keyframes road { to { background-position: -56px 0; } }
 
-  .hours-card, .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px;
-  }
-  .hours-card { margin-top: 28px; max-width: 380px; }
-  .hours-card h2, .card h2 { font-size: 16px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  /* ---------- Stats (overlap the hero) ---------- */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: -36px; position: relative; z-index: 2; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 8px; text-align: center; box-shadow: 0 12px 30px rgba(28,25,23,.08); }
+  .stat b { display: block; font-size: clamp(26px, 6vw, 36px); color: var(--orange); letter-spacing: -0.02em; line-height: 1.1; }
+  .stat span { font-size: 13px; color: var(--muted); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 44px 0; }
+  .eyebrow { display: inline-block; color: var(--orange-dark); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
+  section h2 { font-size: clamp(24px, 5vw, 32px); margin: 0 0 18px; letter-spacing: -0.02em; line-height: 1.15; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+
+  /* dark band sections */
+  .dark { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+  .dark::before { content: ""; position: absolute; width: 520px; height: 520px; right: -180px; top: -200px; background: radial-gradient(circle, rgba(232,89,12,.35), transparent 60%); }
+  .dark .wrap { position: relative; }
+  .dark .eyebrow { color: #fb923c; }
+
+  /* Hours */
+  .hours-grid { display: grid; gap: 16px; }
+  @media (min-width: 720px) { .hours-grid { grid-template-columns: 1fr 1fr; align-items: center; } }
+  .hours-card h3 { font-size: 14px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
   .open-now { font-weight: 700; margin-bottom: 8px; }
   .open-now.open { color: #15803d; }
   .open-now.closed { color: #b91c1c; }
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  td { padding: 4px 0; }
+  td { padding: 5px 0; border-bottom: 1px dashed var(--line); }
+  tr:last-child td { border-bottom: 0; }
   td:last-child { text-align: right; }
-  tr.today td { font-weight: 700; }
+  tr.today td { font-weight: 700; color: var(--orange-dark); }
+  .hours-pitch p { font-size: 18px; color: var(--muted); margin: 0 0 14px; }
 
-  section { padding: 32px 0; }
-  section > .wrap > h2 { font-size: 26px; margin: 0 0 16px; letter-spacing: -0.01em; }
-
-  .review {
-    border-left: 4px solid var(--orange); padding: 4px 0 4px 18px; margin: 0;
-    font-size: 20px; max-width: 640px;
-  }
-  .review cite { display: block; margin-top: 8px; font-size: 14px; font-style: normal; color: var(--muted); }
-  .stars { color: var(--orange); letter-spacing: 2px; font-size: 18px; margin-bottom: 6px; }
-
+  /* Services (dark band) */
   .services { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
-  .services li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-weight: 600; }
-  .services li small { display: block; font-weight: 400; color: var(--muted); }
+  .services li { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 18px; font-weight: 700; transition: transform .2s, border-color .2s, background .2s; }
+  .services li:hover { transform: translateY(-3px); border-color: var(--orange); background: rgba(232,89,12,.10); }
+  .services li .ic { font-size: 22px; display: block; margin-bottom: 8px; }
+  .services li small { display: block; font-weight: 400; color: #a8a29e; margin-top: 2px; }
 
-  .deal { background: var(--ink); color: #fff; border-radius: 14px; padding: 22px; text-align: center; font-size: 18px; }
-  .deal strong { color: var(--orange); }
+  /* Car helper */
+  .finder { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; box-shadow: 0 12px 30px rgba(28,25,23,.06); }
+  .finder p.lead { margin: 0 0 14px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font: inherit; font-weight: 600; font-size: 15px; color: var(--ink); border: 1.5px solid var(--line); background: #fff; padding: 10px 14px; border-radius: 999px; cursor: pointer; transition: all .15s; }
+  .chip:hover { border-color: var(--orange); }
+  .chip.on { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .answer { margin-top: 14px; padding: 16px; border-radius: 12px; background: #fff7ed; border: 1px solid #fed7aa; display: none; }
+  .answer.show { display: block; animation: rise .35s ease; }
+  .answer strong { color: var(--orange-dark); }
+  .answer a { display: inline-block; margin-top: 8px; color: var(--orange-dark); font-weight: 700; }
 
+  /* Reviews slider */
+  .slider { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 12px 30px rgba(28,25,23,.06); }
+  .slider::before { content: "“"; position: absolute; right: 18px; top: -26px; font-size: 160px; line-height: 1; color: rgba(232,89,12,.12); font-family: Georgia, serif; }
+  .track { display: flex; transition: transform .6s cubic-bezier(.6,0,.2,1); }
+  .slide { flex: 0 0 100%; padding: 28px 24px 50px; }
+  .stars { color: var(--orange); letter-spacing: 2px; font-size: 18px; }
+  .slide q { display: block; font-size: clamp(18px, 4.5vw, 22px); margin: 10px 0; quotes: "“" "”"; font-weight: 500; }
+  .slide cite { color: var(--muted); font-style: normal; font-size: 14px; }
+  .dots { position: absolute; bottom: 16px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
+  .dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; background: #d6d3d1; padding: 0; cursor: pointer; transition: all .3s; }
+  .dots button.on { background: var(--orange); width: 22px; border-radius: 4px; }
+
+  /* About */
   .about { display: grid; gap: 16px; }
-  @media (min-width: 720px) { .about { grid-template-columns: 1.3fr 1fr; align-items: start; } }
+  .about { max-width: 720px; }
   .about-text p { margin: 0 0 12px; font-size: 17px; }
-  .about-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; gap: 14px; }
-  .about-card p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
-  .avatar { width: 52px; height: 52px; flex: none; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 800; font-size: 22px; display: grid; place-items: center; }
 
+  /* Photos */
   .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   @media (min-width: 720px) { .photos { grid-template-columns: repeat(4, 1fr); } }
-  .ph { margin: 0; aspect-ratio: 4 / 3; border-radius: 12px; display: flex; align-items: flex-end; padding: 10px; color: #fff; font-weight: 600; font-size: 14px; }
+  .ph { margin: 0; aspect-ratio: 4 / 3; background: var(--ink-2) center / cover no-repeat; border-radius: 14px; display: flex; align-items: flex-end; padding: 10px; color: #fff; font-weight: 600; font-size: 14px; transition: transform .25s; }
+  .ph:hover { transform: scale(1.03); }
   .ph span { background: rgba(28,25,23,.55); padding: 4px 8px; border-radius: 6px; }
-  .ph-1 { background: linear-gradient(135deg, #e8590c, #9a3412); }
-  .ph-2 { background: linear-gradient(135deg, #44403c, #1c1917); }
-  .ph-3 { background: linear-gradient(135deg, #78716c, #44403c); }
-  .ph-4 { background: linear-gradient(135deg, #c2410c, #1c1917); }
   .ph-note { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
 
-  .quote { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 14px; max-width: 640px; }
+  /* Before / after */
+  .ba { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; user-select: none; touch-action: pan-y; box-shadow: 0 12px 30px rgba(28,25,23,.12); }
+  .ba .layer { position: absolute; inset: 0; background: center / cover no-repeat; display: flex; align-items: flex-end; padding: 14px; }
+  .ba .layer span { background: rgba(28,25,23,.7); color: #fff; font-weight: 700; font-size: 14px; padding: 4px 10px; border-radius: 6px; }
+  .ba .before { filter: grayscale(1) brightness(.55) contrast(1.1) sepia(.35); }
+  .ba .after { clip-path: inset(0 0 0 50%); justify-content: flex-end; }
+  .ba .handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff; transform: translateX(-50%); pointer-events: none; }
+  .ba .handle::after { content: "⇆"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; font-size: 18px; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+  .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+
+  /* Quote form (dark band) */
+  .quote { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 20px; display: grid; gap: 14px; max-width: 640px; }
   .quote .row { display: grid; gap: 14px; }
   @media (min-width: 600px) { .quote .row { grid-template-columns: 1fr 1fr; } }
-  .quote label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
-  .quote input, .quote textarea { font: inherit; font-weight: 400; padding: 12px; border: 1px solid #d6d3d1; border-radius: 10px; background: #fff; color: var(--ink); width: 100%; }
+  .quote label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; color: #e7e5e4; }
+  .quote input, .quote textarea { font: inherit; font-weight: 400; padding: 12px; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; background: rgba(255,255,255,.06); color: #fff; width: 100%; }
+  .quote input::placeholder, .quote textarea::placeholder { color: #a8a29e; }
   .quote input:focus, .quote textarea:focus { outline: 2px solid var(--orange); border-color: transparent; }
-  .quote button { font: inherit; font-weight: 700; font-size: 18px; background: var(--orange); color: #fff; border: 0; border-radius: 12px; padding: 14px; cursor: pointer; }
-  .quote button:hover { background: var(--orange-dark); }
-  .quote-note { margin: 0; color: var(--muted); font-size: 13px; }
+  .quote button { font: inherit; font-weight: 700; font-size: 18px; background: var(--orange); color: #fff; border: 0; border-radius: 12px; padding: 14px; cursor: pointer; transition: background .15s, transform .15s; }
+  .quote button:hover { background: var(--orange-dark); transform: translateY(-1px); }
+  .quote-note { margin: 0; color: #a8a29e; font-size: 13px; }
 
+  /* Deal */
+  .deal { background: linear-gradient(120deg, var(--orange), var(--orange-dark)); color: #fff; border-radius: 18px; padding: 26px 22px; text-align: center; font-size: 19px; font-weight: 600; position: relative; overflow: hidden; }
+  .deal::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.08) 0 12px, transparent 12px 24px); }
+  .deal span { position: relative; }
+  .deal strong { font-size: 1.3em; }
+
+  /* FAQ */
   .faq { display: grid; gap: 10px; max-width: 720px; }
-  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; transition: border-color .2s; }
+  .faq details[open] { border-color: var(--orange); }
   .faq summary { cursor: pointer; font-weight: 700; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; color: var(--orange); font-size: 22px; line-height: 1; }
-  .faq details[open] summary::after { content: "–"; }
+  .faq summary::after { content: "+"; color: var(--orange); font-size: 22px; line-height: 1; transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
   .faq details p { margin: 0 0 16px; color: var(--muted); }
 
-  .visit { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  /* Visit */
+  .visit { display: grid; gap: 16px; }
   @media (min-width: 720px) { .visit { grid-template-columns: 1fr 1.4fr; } }
-  .map { width: 100%; height: 280px; border: 0; border-radius: 14px; }
+  .visit h3 { font-size: 14px; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .map { width: 100%; height: 280px; border: 0; border-radius: 16px; }
 
-  footer { padding: 28px 0 90px; color: var(--muted); font-size: 14px; text-align: center; }
+  footer { background: var(--ink); color: #a8a29e; padding: 28px 0 96px; font-size: 14px; text-align: center; }
+  footer b { color: #fff; }
 
-  /* Sticky call bar on phones */
-  .sticky-call {
-    position: fixed; left: 0; right: 0; bottom: 0;
-    background: var(--orange); color: #fff; text-align: center;
-    font-weight: 700; font-size: 18px; padding: 14px; text-decoration: none;
-  }
+  .sticky-call { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20; background: var(--orange); color: #fff; text-align: center; font-weight: 700; font-size: 18px; padding: 14px; text-decoration: none; border-radius: 14px; box-shadow: 0 10px 30px rgba(28,25,23,.3); }
   @media (min-width: 720px) { .sticky-call { display: none; } footer { padding-bottom: 28px; } }
+
+  /* Scroll-in animation */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal, .hero h1 .word { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -157,15 +244,37 @@
 
 <div class="hero">
   <div class="wrap">
-    <h1>Honest auto repair in Orange, CA.</h1>
+    <span class="pill"><span class="dot" id="dot"></span><span id="openTxt">Open now</span></span>
+    <h1 id="headline">Honest auto repair in <span class="o">Orange, CA.</span></h1>
     <p>A small, family-run shop on N Batavia St. Fair prices, straight answers, and most jobs done the same day.</p>
-    <a class="call-btn" href="tel:+16573919990">📞 Call (657) 391-9990</a><br>
-    <a class="directions" href="https://maps.google.com/?q=1210+N+Batavia+St+Ste+F,+Orange,+CA+92867" target="_blank" rel="noopener">Get directions →</a>
+    <div class="cta">
+      <a class="call-btn" href="tel:+16573919990">📞 Call (657) 391-9990</a>
+      <a class="ghost-btn" href="#quote">Get a quote →</a>
+    </div>
+  </div>
+  <div class="road"></div>
+</div>
 
-    <div class="hours-card">
-      <h2>Hours</h2>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b data-count="4.8" data-dec="1">4.8</b><span>★ Google rating</span></div>
+    <div class="stat"><b data-count="6">6</b><span>days a week</span></div>
+    <div class="stat"><b data-count="5" data-suffix="%">5%</b><span>off from Google</span></div>
+  </div>
+</div>
+
+<section class="reveal">
+  <div class="wrap hours-grid">
+    <div class="hours-pitch">
+      <span class="eyebrow">Hours &amp; directions</span>
+      <h2>Stop by, we'll take a look.</h2>
+      <p>Open six days a week on N Batavia St. Car acting up late in the day? Call anyway. We'll try to fit you in.</p>
+      <a class="call-btn" style="font-size:17px;padding:12px 20px" href="https://maps.google.com/?q=1210+N+Batavia+St+Ste+F,+Orange,+CA+92867" target="_blank" rel="noopener">📍 Get directions</a>
+    </div>
+    <div class="card hours-card">
+      <h3>Hours</h3>
       <div class="open-now" id="openNow"></div>
-      <table id="hours">
+      <table>
         <tr data-day="1"><td>Monday</td><td>8:30 AM – 6:00 PM</td></tr>
         <tr data-day="2"><td>Tuesday</td><td>8:30 AM – 6:00 PM</td></tr>
         <tr data-day="3"><td>Wednesday</td><td>8:30 AM – 6:00 PM</td></tr>
@@ -176,66 +285,100 @@
       </table>
     </div>
   </div>
-</div>
-
-<section>
-  <div class="wrap">
-    <div class="stars">★★★★★</div>
-    <blockquote class="review">
-      “Rene did a great job… Rene was able to do it all in one day. Much appreciated.”
-      <cite>Eddie, Google review</cite>
-    </blockquote>
-  </div>
 </section>
 
-<section>
-  <div class="wrap">
+<section class="dark">
+  <div class="wrap reveal">
+    <span class="eyebrow">Services</span>
     <h2>What we fix</h2>
     <ul class="services">
-      <li>Oil changes<small>Quick, in and out</small></li>
-      <li>Brakes<small>Pads, rotors, fluid</small></li>
-      <li>Timing belts &amp; water pumps<small>Often half the dealer price</small></li>
-      <li>Suspension &amp; struts<small>Smoother, safer ride</small></li>
-      <li>Engine &amp; motor mounts<small>Vibration fixes</small></li>
-      <li>Diagnostics<small>Check-engine light, noises</small></li>
+      <li><span class="ic">🛢️</span>Oil changes<small>Quick, in and out</small></li>
+      <li><span class="ic">🛑</span>Brakes<small>Pads, rotors, fluid</small></li>
+      <li><span class="ic">⚙️</span>Timing belts &amp; water pumps<small>Often half the dealer price</small></li>
+      <li><span class="ic">🛞</span>Suspension &amp; struts<small>Smoother, safer ride</small></li>
+      <li><span class="ic">🔧</span>Engine &amp; motor mounts<small>Vibration fixes</small></li>
+      <li><span class="ic">💡</span>Diagnostics<small>Check-engine light, noises</small></li>
     </ul>
   </div>
 </section>
 
-<section>
+<section class="reveal">
   <div class="wrap">
-    <h2>About us</h2>
+    <span class="eyebrow">Not sure what's wrong?</span>
+    <h2>What's your car doing?</h2>
+    <div class="finder">
+      <p class="lead">Tap what you're noticing. We'll point you in the right direction.</p>
+      <div class="chips" id="chips">
+        <button class="chip" data-k="squeal">🔊 Squealing when I brake</button>
+        <button class="chip" data-k="light">⚠️ Check-engine light</button>
+        <button class="chip" data-k="bumpy">🛞 Bumpy, bouncy ride</button>
+        <button class="chip" data-k="shake">📳 Shaking at idle</button>
+        <button class="chip" data-k="oil">🛢️ Due for an oil change</button>
+      </div>
+      <div class="answer" id="answer" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <span class="eyebrow">Reviews</span>
+    <h2>What customers say</h2>
+    <div class="slider">
+      <div class="track" id="track">
+        <div class="slide"><div class="stars">★★★★★</div><q>Did a great job… was able to do it all in one day. Much appreciated.</q><cite>Eddie, Google review</cite></div>
+        <div class="slide"><div class="stars">★★★★★</div><q>Took me in at 4pm and had me back on the road by 5.</q><cite>Justin, Google review</cite></div>
+        <div class="slide"><div class="stars">★★★★★</div><q>Replaced the timing belt… for about half the cost of the dealer.</q><cite>William, Google review</cite></div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <span class="eyebrow">About us</span>
+    <h2>A small shop that treats you like family</h2>
     <div class="about">
       <div class="about-text">
         <p>Orange Auto Repair is a small, independent shop on N Batavia St. Our crew treats each other like family, and we treat your car like it's ours.</p>
         <p>We keep it simple: tell you what's actually wrong, give you a fair price, and get you back on the road fast. That's why so many customers say we've become their go-to shop.</p>
       </div>
-      <div class="about-card">
-        <div class="avatar">R</div>
-        <div>
-          <strong>Meet Rene</strong>
-          <p>Our lead mechanic. Customers know him for clear explanations, honest estimates, and getting big jobs like timing belts and struts done in a single day.</p>
-        </div>
-      </div>
     </div>
   </div>
 </section>
 
-<section>
+<section class="reveal">
   <div class="wrap">
+    <span class="eyebrow">Gallery</span>
     <h2>Inside the shop</h2>
     <div class="photos">
-      <figure class="ph ph-1"><span>📷 Shop front</span></figure>
-      <figure class="ph ph-2"><span>📷 Service bays</span></figure>
-      <figure class="ph ph-3"><span>📷 Rene at work</span></figure>
-      <figure class="ph ph-4"><span>📷 Before &amp; after</span></figure>
+      <figure class="ph" style="background-image:url('https://images.unsplash.com/photo-1767681092416-bccf9410bda4?auto=format&fit=crop&w=900&q=70')"><span>Shop floor</span></figure>
+      <figure class="ph" style="background-image:url('https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=900&q=70')"><span>Inspections</span></figure>
+      <figure class="ph" style="background-image:url('https://images.unsplash.com/photo-1645445522156-9ac06bc7a767?auto=format&fit=crop&w=900&q=70')"><span>Tires &amp; wheels</span></figure>
+      <figure class="ph" style="background-image:url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=900&q=70')"><span>Oil service</span></figure>
     </div>
-    <p class="ph-note">Placeholder spots. Real photos from the shop go here.</p>
+    <p class="ph-note">Example photos for now. These get swapped for the shop's real photos.</p>
   </div>
 </section>
 
-<section id="quote">
+<section class="reveal">
   <div class="wrap">
+    <span class="eyebrow">Our work</span>
+    <h2>Before &amp; after</h2>
+    <div class="ba">
+      <div class="layer before" style="background-image:url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=70')"><span>Before</span></div>
+      <div class="layer after" id="after" style="background-image:url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=70')"><span>After</span></div>
+      <div class="handle" id="handle"></div>
+      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Drag to compare before and after">
+    </div>
+    <p class="ph-note">Drag the handle. Example photo for now, swap in a real job from the shop.</p>
+  </div>
+</section>
+
+<section class="dark" id="quote">
+  <div class="wrap reveal">
+    <span class="eyebrow">Free quote</span>
     <h2>Request a quote</h2>
     <form class="quote" id="quoteForm">
       <div class="row">
@@ -250,14 +393,15 @@
   </div>
 </section>
 
-<section>
+<section class="reveal">
   <div class="wrap">
-    <div class="deal">Found us on Google? Mention it and get <strong>5% off</strong> your final bill.</div>
+    <div class="deal"><span>Found us on Google? Mention it and get <strong>5% off</strong> your final bill.</span></div>
   </div>
 </section>
 
-<section>
+<section class="reveal">
   <div class="wrap">
+    <span class="eyebrow">FAQ</span>
     <h2>Common questions</h2>
     <div class="faq">
       <details>
@@ -288,14 +432,15 @@
   </div>
 </section>
 
-<section>
+<section class="reveal">
   <div class="wrap">
+    <span class="eyebrow">Visit</span>
     <h2>Visit the shop</h2>
     <div class="visit">
       <div class="card">
-        <h2>Address</h2>
-        <p style="margin:0 0 12px">1210 N Batavia St, Suite F<br>Orange, CA 92867</p>
-        <h2>Phone</h2>
+        <h3>Address</h3>
+        <p style="margin:0 0 14px">1210 N Batavia St, Suite F<br>Orange, CA 92867</p>
+        <h3>Phone</h3>
         <p style="margin:0"><a href="tel:+16573919990">(657) 391-9990</a></p>
       </div>
       <iframe class="map" loading="lazy" title="Map to Orange Auto Repair"
@@ -305,33 +450,113 @@
 </section>
 
 <footer>
-  © Orange Auto Repair · 1210 N Batavia St Ste F, Orange, CA
+  <b>Orange Auto Repair</b> · 1210 N Batavia St Ste F, Orange, CA · (657) 391-9990
 </footer>
 
 <a class="sticky-call" href="tel:+16573919990">📞 Tap to call the shop</a>
 
 <script>
-  // Highlight today's hours and show open/closed (Pacific time)
+  // Headline: rise in word by word (keeps the orange span intact)
+  (function () {
+    var h = document.getElementById("headline"), i = 0;
+    function wrapWords(node) {
+      [].slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (w) {
+            if (!w.trim()) { frag.appendChild(document.createTextNode(w)); return; }
+            var s = document.createElement("span"); s.className = "word"; s.textContent = w;
+            s.style.animationDelay = (i++ * 0.09) + "s"; frag.appendChild(s);
+          });
+          node.replaceChild(frag, n);
+        } else { wrapWords(n); }
+      });
+    }
+    wrapWords(h);
+  })();
+
+  // Open / closed (Pacific time) for the pill and hours card
   (function () {
     var now = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
-    var day = now.getDay();
-    var mins = now.getHours() * 60 + now.getMinutes();
+    var day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
     var hours = { 1:[510,1080], 2:[510,1080], 3:[510,1080], 4:[510,1080], 5:[510,1080], 6:[540,900] };
     var row = document.querySelector('tr[data-day="' + day + '"]');
     if (row) row.className = "today";
+    var h = hours[day], open = h && mins >= h[0] && mins < h[1];
     var el = document.getElementById("openNow");
-    var h = hours[day];
-    if (h && mins >= h[0] && mins < h[1]) {
-      el.textContent = "Open now"; el.className = "open-now open";
-    } else {
-      el.textContent = "Closed now"; el.className = "open-now closed";
+    el.textContent = open ? "Open now" : "Closed now";
+    el.className = "open-now " + (open ? "open" : "closed");
+    if (!open) {
+      document.getElementById("dot").className = "dot closed";
+      var next = (day === 6 && mins >= 900) || day === 0 ? "Monday 8:30 AM" : (day === 5 && mins >= 1080) ? "Saturday 9 AM" : (h && mins < h[0]) ? (day === 6 ? "9 AM" : "8:30 AM") : (day === 6 ? "Monday 8:30 AM" : "8:30 AM tomorrow");
+      document.getElementById("openTxt").textContent = "Closed now · opens " + next;
     }
   })();
 
-  // Quote form: open a text message to the shop with the details filled in
+  // Scroll-in sections + count-up numbers
+  (function () {
+    if (!("IntersectionObserver" in window)) { document.querySelectorAll(".reveal").forEach(function (e) { e.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        if (el.classList.contains("reveal")) el.classList.add("in");
+        if (el.dataset.count) {
+          var end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || "", t0 = null;
+          (function step(t) {
+            if (!t0) t0 = t;
+            var p = Math.min((t - t0) / 1200, 1), v = end * (1 - Math.pow(1 - p, 3));
+            el.textContent = v.toFixed(dec) + suf;
+            if (p < 1) requestAnimationFrame(step);
+          })(performance.now());
+        }
+        io.unobserve(el);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll("[data-count], .reveal").forEach(function (el) { io.observe(el); });
+  })();
+
+  // "What's your car doing?" helper
+  (function () {
+    var tips = {
+      squeal: ["Sounds like your <strong>brake pads</strong> may be worn.", "Brake jobs are usually done the same day."],
+      light: ["A check-engine light can mean many things, from a loose gas cap to a sensor.", "We'll run a <strong>diagnostic</strong> and explain it in plain terms."],
+      bumpy: ["A bouncy ride often points to worn <strong>struts or shocks</strong>.", "Fixing it makes the car smoother and safer to stop."],
+      shake: ["Shaking at a stop is often worn <strong>engine/motor mounts</strong>.", "A common fix we can usually handle quickly."],
+      oil: ["Easy one: a quick <strong>oil change</strong>.", "In and out, and mention Google for 5% off."]
+    };
+    var ans = document.getElementById("answer");
+    document.getElementById("chips").addEventListener("click", function (e) {
+      var b = e.target.closest(".chip"); if (!b) return;
+      document.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("on", c === b); });
+      var t = tips[b.dataset.k];
+      ans.classList.remove("show"); void ans.offsetWidth;
+      ans.innerHTML = t[0] + " " + t[1] + '<br><a href="tel:+16573919990">📞 Call to confirm, (657) 391-9990</a>';
+      ans.classList.add("show");
+    });
+  })();
+
+  // Reviews slider
+  (function () {
+    var track = document.getElementById("track"), dots = document.getElementById("dots"), n = track.children.length, i = 0, timer;
+    for (var k = 0; k < n; k++) { var b = document.createElement("button"); b.setAttribute("aria-label", "Review " + (k + 1)); b.dataset.i = k; dots.appendChild(b); }
+    function go(j) { i = j; track.style.transform = "translateX(" + (-100 * i) + "%)"; [].forEach.call(dots.children, function (d, x) { d.classList.toggle("on", x === i); }); }
+    function start() { clearInterval(timer); timer = setInterval(function () { go((i + 1) % n); }, 4500); }
+    dots.addEventListener("click", function (e) { if (e.target.dataset.i) { go(+e.target.dataset.i); start(); } });
+    go(0); start();
+  })();
+
+  // Before / after slider
+  (function () {
+    var r = document.getElementById("baRange"), a = document.getElementById("after"), h = document.getElementById("handle");
+    function set() { a.style.clipPath = "inset(0 0 0 " + r.value + "%)"; h.style.left = r.value + "%"; }
+    r.addEventListener("input", set); set();
+  })();
+
+  // Quote form: open a text to the shop with details filled in
   document.getElementById("quoteForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    var f = e.target;
+    var f = e.target.elements;
     var msg = "Quote request\nName: " + f.name.value + "\nPhone: " + f.phone.value +
               "\nCar: " + f.car.value + "\nIssue: " + f.issue.value;
     window.location.href = "sms:+16573919990?&body=" + encodeURIComponent(msg);
