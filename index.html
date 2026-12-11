@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orange Auto Repair | Honest Auto Repair in Orange, CA</title>
+<meta name="description" content="Family-run auto repair shop on N Batavia St in Orange, CA. Brakes, oil changes, timing belts, suspension and more. Open 6 days a week.">
+<style>
+  :root {
+    --orange: #e8590c;
+    --orange-dark: #c2410c;
+    --ink: #1c1917;
+    --muted: #57534e;
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --line: #e7e5e4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+  .mockup-note {
+    background: #fef3c7; color: #78350f;
+    font-size: 13px; text-align: center; padding: 6px 16px;
+  }
+
+  header {
+    background: var(--ink); color: #fff; padding: 14px 0;
+  }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+  .logo .mark { width: 38px; height: 38px; flex: none; }
+  .logo .wordmark span { color: var(--orange); }
+  .header-call { text-decoration: none; font-weight: 600; white-space: nowrap; }
+
+  .hero { padding: 40px 0 32px; }
+  .hero h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .hero p { color: var(--muted); font-size: 18px; margin: 0 0 24px; max-width: 560px; }
+
+  .call-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--orange); color: #fff; text-decoration: none;
+    font-size: 20px; font-weight: 700;
+    padding: 16px 28px; border-radius: 12px;
+    width: 100%; max-width: 380px;
+  }
+  .call-btn:hover { background: var(--orange-dark); }
+  .directions { display: inline-block; margin-top: 14px; font-weight: 600; color: var(--orange-dark); }
+
+  .hours-card, .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+  }
+  .hours-card { margin-top: 28px; max-width: 380px; }
+  .hours-card h2, .card h2 { font-size: 16px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .open-now { font-weight: 700; margin-bottom: 8px; }
+  .open-now.open { color: #15803d; }
+  .open-now.closed { color: #b91c1c; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  td { padding: 4px 0; }
+  td:last-child { text-align: right; }
+  tr.today td { font-weight: 700; }
+
+  section { padding: 32px 0; }
+  section > .wrap > h2 { font-size: 26px; margin: 0 0 16px; letter-spacing: -0.01em; }
+
+  .review {
+    border-left: 4px solid var(--orange); padding: 4px 0 4px 18px; margin: 0;
+    font-size: 20px; max-width: 640px;
+  }
+  .review cite { display: block; margin-top: 8px; font-size: 14px; font-style: normal; color: var(--muted); }
+  .stars { color: var(--orange); letter-spacing: 2px; font-size: 18px; margin-bottom: 6px; }
+
+  .services { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+  .services li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-weight: 600; }
+  .services li small { display: block; font-weight: 400; color: var(--muted); }
+
+  .deal { background: var(--ink); color: #fff; border-radius: 14px; padding: 22px; text-align: center; font-size: 18px; }
+  .deal strong { color: var(--orange); }
+
+  .visit { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .visit { grid-template-columns: 1fr 1.4fr; } }
+  .map { width: 100%; height: 280px; border: 0; border-radius: 14px; }
+
+  footer { padding: 28px 0 90px; color: var(--muted); font-size: 14px; text-align: center; }
+
+  /* Sticky call bar on phones */
+  .sticky-call {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: var(--orange); color: #fff; text-align: center;
+    font-weight: 700; font-size: 18px; padding: 14px; text-decoration: none;
+  }
+  @media (min-width: 720px) { .sticky-call { display: none; } footer { padding-bottom: 28px; } }
+</style>
+</head>
+<body>
+
+<div class="mockup-note">Practice mockup, not the official site for this business.</div>
+
+<header>
+  <div class="wrap">
+    <div class="logo">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#e8590c"/>
+        <path d="M14 34L27 21" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="30.5" cy="17.5" r="8" fill="#fff"/>
+        <path d="M30.5 17.5L38 10" stroke="#e8590c" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Orange <span>Auto</span> Repair</span>
+    </div>
+    <a class="header-call" href="tel:+16573919990">(657) 391-9990</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Honest auto repair in Orange, CA.</h1>
+    <p>A small, family-run shop on N Batavia St. Fair prices, straight answers, and most jobs done the same day.</p>
+    <a class="call-btn" href="tel:+16573919990">📞 Call (657) 391-9990</a><br>
+    <a class="directions" href="https://maps.google.com/?q=1210+N+Batavia+St+Ste+F,+Orange,+CA+92867" target="_blank" rel="noopener">Get directions →</a>
+
+    <div class="hours-card">
+      <h2>Hours</h2>
+      <div class="open-now" id="openNow"></div>
+      <table id="hours">
+        <tr data-day="1"><td>Monday</td><td>8:30 AM – 6:00 PM</td></tr>
+        <tr data-day="2"><td>Tuesday</td><td>8:30 AM – 6:00 PM</td></tr>
+        <tr data-day="3"><td>Wednesday</td><td>8:30 AM – 6:00 PM</td></tr>
+        <tr data-day="4"><td>Thursday</td><td>8:30 AM – 6:00 PM</td></tr>
+        <tr data-day="5"><td>Friday</td><td>8:30 AM – 6:00 PM</td></tr>
+        <tr data-day="6"><td>Saturday</td><td>9:00 AM – 3:00 PM</td></tr>
+        <tr data-day="0"><td>Sunday</td><td>Closed</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="stars">★★★★★</div>
+    <blockquote class="review">
+      “Rene did a great job… Rene was able to do it all in one day. Much appreciated.”
+      <cite>Eddie, Google review</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What we fix</h2>
+    <ul class="services">
+      <li>Oil changes<small>Quick, in and out</small></li>
+      <li>Brakes<small>Pads, rotors, fluid</small></li>
+      <li>Timing belts &amp; water pumps<small>Often half the dealer price</small></li>
+      <li>Suspension &amp; struts<small>Smoother, safer ride</small></li>
+      <li>Engine &amp; motor mounts<small>Vibration fixes</small></li>
+      <li>Diagnostics<small>Check-engine light, noises</small></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="deal">Found us on Google? Mention it and get <strong>5% off</strong> your final bill.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Visit the shop</h2>
+    <div class="visit">
+      <div class="card">
+        <h2>Address</h2>
+        <p style="margin:0 0 12px">1210 N Batavia St, Suite F<br>Orange, CA 92867</p>
+        <h2>Phone</h2>
+        <p style="margin:0"><a href="tel:+16573919990">(657) 391-9990</a></p>
+      </div>
+      <iframe class="map" loading="lazy" title="Map to Orange Auto Repair"
+        src="https://maps.google.com/maps?q=1210%20N%20Batavia%20St%20Ste%20F%2C%20Orange%2C%20CA%2092867&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © Orange Auto Repair · 1210 N Batavia St Ste F, Orange, CA
+</footer>
+
+<a class="sticky-call" href="tel:+16573919990">📞 Tap to call the shop</a>
+
+<script>
+  // Highlight today's hours and show open/closed (Pacific time)
+  (function () {
+    var now = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
+    var day = now.getDay();
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var hours = { 1:[510,1080], 2:[510,1080], 3:[510,1080], 4:[510,1080], 5:[510,1080], 6:[540,900] };
+    var row = document.querySelector('tr[data-day="' + day + '"]');
+    if (row) row.className = "today";
+    var el = document.getElementById("openNow");
+    var h = hours[day];
+    if (h && mins >= h[0] && mins < h[1]) {
+      el.textContent = "Open now"; el.className = "open-now open";
+    } else {
+      el.textContent = "Closed now"; el.className = "open-now closed";
+    }
+  })();
+</script>
+</body>
+</html>
